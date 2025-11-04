@@ -7,6 +7,7 @@ import UserEditPage from './pages/user/UserEditPage'
 import DashboardPage from './pages/DashboardPage'
 import SamplePage from './pages/SamplePage'
 import TodoList from './sample/TodoList'
+import Table from './sample/Table'
 
 function App() {
 
@@ -14,8 +15,11 @@ function App() {
    <BrowserRouter>
     <Routes>
         <Route path='/' element={<HomePage/>}/>
-        <Route path='/sample' element={<SamplePage/>}/>
-        <Route path='/todo' element={<TodoList/>}/>
+        <Route path='/sample'>
+            <Route index element={<SamplePage/>}/>
+            <Route path='todo' element={<TodoList/>}/>
+            <Route path='table' element={<Table/>}/>
+        </Route>
         <Route path='/login' element={<LoginPage/>}/>
         <Route path='/dashboard' element={<DashboardPage/>}/>
         <Route path='/users'>

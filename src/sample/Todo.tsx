@@ -1,14 +1,13 @@
 export interface TodoProps {
-  text: string;
-  isCompleted: boolean;
+  id: number
+  text: string
+  isCompleted: boolean
 }
 
 export default function Todo({ text, isCompleted }: TodoProps) {
     if(isCompleted){
         return (
-            <li>
-            <del>{text}</del>
-            </li>
+            <li>{text}✅</li>
         )
     } else {
         return (
